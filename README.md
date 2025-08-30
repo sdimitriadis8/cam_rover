@@ -37,13 +37,23 @@ source install/setup.bash
 
 ---
 ## Usage
-You can just execute the launch file that brings up everything:
+You can open a new terminal and launch the xml file that brings up everything:
 
 ```bash
 ros2 launch my_robot_bringup my_robot_gazebo.launch.xml
 ```
 
-You can edit the launch file in case you need a different configuration.
+In another terminal you can run:
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard 
+```
+and control the robot with your keyboards as instructed in the terminal.
+Note:
+You can also edit the launch file in case you need a different startup configuration. Also, you can control the robotic arm as well if you like by publishing messages to the respective topics with commands following the structure below:
+```bash
+ros2 topic pub -1 /joint0/cmd_pos std_msgs/msg/Float64 "{data: 1.2}"
+ros2 topic pub -1 /joint1/cmd_pos std_msgs/msg/Float64 "{data: 2.0}"
+```
 
 ## Project Structure
 
