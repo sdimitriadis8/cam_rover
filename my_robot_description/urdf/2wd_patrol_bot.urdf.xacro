@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<robot name="2wd_patrol_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <xacro:include filename="common_properties.xacro"/>
+  
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.6 0.4 0.2" />
+      </geometry>
+      <material name="orange" />
+      <origin xyz="0 0 0.1" rpy="0 0 0" />
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.6 0.4 0.2" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="6.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.04" iyy="0.04" izz="0.04" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
+  </link>
+
+  
+  <link name ="base_footprint"/>
+
+  <link name="left_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="0.1" length="0.05" />
+      </geometry>
+      <material name="cypressgreen" />
+      <origin xyz="0 0 0" rpy="1.570 0 0" />
+    </visual>
+  </link>
+
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <cylinder radius="0.1" length="0.05" />
+      </geometry>
+      <material name="cypressgreen" />
+      <origin xyz="0 0 0" rpy="1.570 0 0" />
+    </visual>
+  </link>
+
+  <link name="caster_wheel">
+    <visual>
+      <geometry>
+        <sphere radius="0.05" />
+      </geometry>
+      <material name="blue" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+  </link>
+
+  <link name="addon_base">
+    <visual>
+      <geometry>
+        <cylinder radius="0.05" length="0.1" />
+      </geometry>
+      <material name="red" />
+      <origin xyz="0 0 0.05" rpy="0 0 0" />
+    </visual>
+  </link>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+
+  <joint name="left_wheel_joint" type="continuous"> 
+    <parent link="base_link" />
+    <child link="left_wheel" />
+    <origin xyz="-0.15 -0.225 0" rpy="0 0 0" /> 
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_wheel" />
+    <origin xyz="-0.15 0.225 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+
+  <joint name="caster_wheel_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="caster_wheel" />
+    <origin xyz="0.15 0 -0.05" rpy="0 0 0" />
+  </joint>
+
+  <joint name="addon_base_joint" type="revolute"> 
+    <parent link="base_link" />
+    <child link="addon_base" />
+    <origin xyz="0 0 0.2" rpy="0 0 0" />
+    <axis xyz="0 0 1" /> 
+    <limit lower="-1.57" upper="1.57" velocity="10" effort="10" />
+  </joint>
+
+  <transmission name="left_wheel_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_wheel_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="left_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <transmission name="right_wheel_trans">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_wheel_joint">
+      <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="right_motor">
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <left_wheel>left_wheel_joint</left_wheel>
+      <right_wheel>right_wheel_joint</right_wheel>
+      <updateRate>50</updateRate>
+      <robotBaseFrame>base_link</robotBaseFrame>
+      <publishWheelTF>true</publishWheelTF>
+      <publishTf>1</publishTf>
+      <publishOdom>true</publishOdom>
+      <odometryFrame>odom</odometryFrame>
+      <commandTopic>/cmd_vel</commandTopic>
+      <odometryTopic>/odom</odometryTopic>
+    </plugin>
+  </gazebo>
+
+</robot>

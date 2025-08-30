@@ -1,0 +1,27 @@
+# ROS 2 build and install files
+build/
+install/
+log/
+
+# Colcon/ament stuff
+.colcon_install_cache/
+.colcon/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# C++
+*.o
+*.so
+*.a
+*.out
+
+# VSCode / IDEs
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
